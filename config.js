@@ -8,6 +8,6 @@
  *     (승인된 JavaScript 원본에 https://a01042485910-svg.github.io 를 넣어야 합니다)
  */
 window.AI_OFFICE_CONFIG = {
-  RELAY_URL: "YOUR_RENDER_URL",
-  GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
+  RELAY_URL: "https://ai-office-relay-f7cz.onrender.com",
+  GOOGLE_CLIENT_ID: "701645976393-08a6gael7c6da0e8pk9nmj1033o8p985.apps.googleusercontent.com",
 };
