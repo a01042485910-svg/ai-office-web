@@ -214,9 +214,16 @@
   function ensureGoogleButton() {
     if (!CONFIG_READY) return;
     if (!(window.google && window.google.accounts && window.google.accounts.id)) {
-      setTimeout(ensureGoogleButton, 400);
+      ensureGoogleButton.tries = (ensureGoogleButton.tries || 0) + 1;
+      if (ensureGoogleButton.tries === 16) {
+        els.loginMsg.textContent =
+          "Google 로그인 스크립트를 불러오지 못했어요. 광고 차단을 끄고 새로 고쳐 주세요.";
+        els.loginMsg.className = "login-msg is-error";
+      }
+      if (ensureGoogleButton.tries < 60) setTimeout(ensureGoogleButton, 400);
       return;
     }
+    ensureGoogleButton.tries = 0;
     if (els.gsiButton.dataset.ready === "1") return;
     try {
       window.google.accounts.id.initialize({
